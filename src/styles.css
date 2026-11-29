@@ -1,0 +1,211 @@
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f2f7;
+  --border: #dfe3ec;
+  --text: #1c2233;
+  --muted: #5f6880;
+  --accent: #4f6bed;
+  --accent-text: #ffffff;
+  --danger: #c93a3a;
+  --warn-bg: #fff4e0;
+  --warn-text: #8a5300;
+
+  --academic: #4f6bed;
+  --work: #0f9d7a;
+  --personal: #c2569b;
+
+  --radius: 10px;
+  --shadow: 0 8px 30px rgba(20, 30, 60, 0.18);
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+}
+
+[data-theme='dark'] {
+  --bg: #12151d;
+  --surface: #1a1e29;
+  --surface-2: #232838;
+  --border: #2f3547;
+  --text: #e6e9f2;
+  --muted: #9aa3ba;
+  --accent: #7b91ff;
+  --accent-text: #0d1020;
+  --danger: #ff7a7a;
+  --warn-bg: #3a2c12;
+  --warn-text: #ffcf80;
+
+  --academic: #7b91ff;
+  --work: #3cc9a3;
+  --personal: #ea86c7;
+
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--text); }
+h1, h2, h3 { margin: 0; }
+
+/* ---------- Layout ---------- */
+.app { display: flex; flex-direction: column; height: 100%; }
+.topbar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.topbar h1 { font-size: 1.2rem; }
+.stat { color: var(--muted); font-size: 0.85rem; }
+.spacer { flex: 1; }
+.banner { background: var(--warn-bg); color: var(--warn-text); padding: 6px 16px; font-size: 0.85rem; }
+
+.layout { flex: 1; display: grid; grid-template-columns: 320px 1fr; min-height: 0; }
+.calendar-wrap { padding: 12px 16px; min-height: 0; min-width: 0; overflow: hidden; }
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; overflow: auto; }
+  .topbar { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+  .calendar-wrap { padding: 8px; }
+  .task-panel { max-height: 40vh; border-right: none; border-bottom: 1px solid var(--border); }
+  .calendar-wrap { min-height: 600px; }
+  .stat { display: none; }
+}
+
+.center-screen { height: 100%; display: grid; place-items: center; color: var(--muted); }
+.signin-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 32px; text-align: center; max-width: 360px; display: grid; gap: 14px; color: var(--text);
+}
+.signin-card p { color: var(--muted); margin: 0; }
+
+/* ---------- Buttons & inputs ---------- */
+.btn {
+  font: inherit; font-size: 0.9rem; padding: 7px 14px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.danger { color: var(--danger); }
+.btn.small { padding: 4px 10px; font-size: 0.82rem; }
+.icon-btn {
+  font: inherit; font-size: 1.1rem; width: 34px; height: 34px; border-radius: 8px; cursor: pointer;
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--text); }
+.link-btn { font: inherit; font-size: 0.85rem; background: none; border: none; color: var(--accent); cursor: pointer; padding: 0; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---------- Task panel ---------- */
+.task-panel {
+  background: var(--surface); border-right: 1px solid var(--border);
+  padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+}
+.panel-head { display: flex; align-items: center; justify-content: space-between; }
+.panel-head h2 { font-size: 1.05rem; }
+.segmented { display: flex; background: var(--surface-2); border-radius: 8px; padding: 3px; gap: 2px; }
+.segmented button {
+  flex: 1; font: inherit; font-size: 0.8rem; border: none; background: transparent; color: var(--muted);
+  padding: 5px 0; border-radius: 6px; cursor: pointer;
+}
+.segmented button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
+.alert { background: var(--warn-bg); color: var(--warn-text); border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; margin: 0; }
+.empty { color: var(--muted); font-size: 0.88rem; }
+
+.task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.task {
+  display: flex; align-items: flex-start; gap: 8px; padding: 8px;
+  border: 1px solid var(--border); border-left: 4px solid var(--cat); border-radius: 8px;
+}
+.task input[type='checkbox'] { margin-top: 3px; accent-color: var(--cat); width: 16px; height: 16px; }
+.task-main {
+  flex: 1; min-width: 0; text-align: left; background: none; border: none; padding: 0; color: inherit; font: inherit; cursor: pointer;
+  display: grid; gap: 2px;
+}
+.task-title { font-weight: 600; font-size: 0.92rem; overflow-wrap: anywhere; }
+.task-meta { color: var(--muted); font-size: 0.8rem; }
+.task-next { color: var(--muted); font-size: 0.78rem; }
+.task-warn { color: var(--warn-text); font-size: 0.78rem; }
+.overdue { color: var(--danger); font-weight: 600; }
+.task.done .task-title { text-decoration: line-through; color: var(--muted); font-weight: 400; }
+.pill { display: inline-block; font-size: 0.7rem; padding: 0 6px; border-radius: 99px; margin-right: 6px; background: var(--surface-2); }
+.pill.p3 { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); }
+.done-section { display: grid; gap: 8px; }
+
+.cat-academic { --cat: var(--academic); }
+.cat-work { --cat: var(--work); }
+.cat-personal { --cat: var(--personal); }
+
+/* ---------- Modal & forms ---------- */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(10, 14, 25, 0.5); display: grid; place-items: center; z-index: 50; padding: 16px; }
+.modal {
+  background: var(--surface); color: var(--text); border-radius: 14px; box-shadow: var(--shadow);
+  width: min(540px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column;
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 6px; }
+.modal-header h2 { font-size: 1.1rem; }
+.modal-body { padding: 8px 18px; overflow-y: auto; }
+.modal-footer { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px 16px; border-top: 1px solid var(--border); }
+
+.form { display: grid; gap: 12px; }
+.form h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-top: 4px; }
+.form label, .label-text { display: grid; gap: 4px; font-size: 0.82rem; color: var(--muted); }
+.label-text { margin-bottom: 4px; }
+.form input:not([type='checkbox']), .form select, .form textarea {
+  font: inherit; font-size: 0.92rem; color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; width: 100%;
+}
+.form textarea { resize: vertical; }
+.form .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.form .checkbox { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 0.9rem; }
+.hint { color: var(--muted); font-size: 0.8rem; margin: 0; }
+.error { color: var(--danger); font-size: 0.85rem; margin: 0; }
+
+.weekday-picker { display: flex; gap: 4px; flex-wrap: wrap; }
+.weekday-picker button {
+  font: inherit; font-size: 0.8rem; padding: 5px 9px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+}
+.weekday-picker button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+
+/* ---------- FullCalendar (v7 classic theme) ---------- */
+/* Map the theme's palette onto the app's colours, for both light and dark. */
+:root, [data-color-scheme='light'], [data-color-scheme='dark'] {
+  --fc-classic-primary: var(--accent);
+  --fc-classic-primary-foreground: var(--accent-text);
+  --fc-classic-button: var(--surface-2);
+  --fc-classic-button-border: var(--border);
+  --fc-classic-button-strong: var(--accent);
+  --fc-classic-button-strong-border: var(--accent);
+  --fc-classic-button-foreground: var(--text);
+  --fc-classic-background: var(--surface);
+  --fc-classic-foreground: var(--text);
+  --fc-classic-muted-foreground: var(--muted);
+  --fc-classic-border: var(--border);
+  --fc-classic-today: color-mix(in srgb, var(--accent) 8%, transparent);
+  --fc-classic-highlight: color-mix(in srgb, var(--accent) 20%, transparent);
+  --fc-classic-now: var(--danger);
+}
+.calendar-wrap > * {
+  height: 100%;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px;
+}
+
+/* Event boxes are drawn by eventContent so the look is independent of the theme. */
+.evt {
+  height: 100%; min-height: 18px; overflow: hidden; border-radius: 5px; padding: 2px 5px;
+  font-size: 0.78rem; line-height: 1.25; cursor: pointer;
+}
+.evt-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evt-sub { opacity: 0.85; font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evt.fixed { background: var(--cat); color: #fff; }
+[data-theme='dark'] .evt.fixed { color: #0d1020; }
+/* Auto-planned task sessions: tinted with a dashed border so they read as flexible. */
+.evt.planned {
+  background: color-mix(in srgb, var(--cat) 16%, var(--surface));
+  border: 1.5px dashed var(--cat); color: var(--text);
+}
+.evt.deadline {
+  background: transparent; border-top: 2px solid var(--danger); border-radius: 0;
+  color: var(--danger); font-size: 0.72rem; padding-top: 0;
+}

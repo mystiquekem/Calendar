@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='5' width='26' height='24' rx='4' fill='%234f6bed'/><rect x='3' y='5' width='26' height='7' rx='3' fill='%23293b9c'/><circle cx='11' cy='19' r='2.5' fill='white'/><circle cx='21' cy='19' r='2.5' fill='white'/></svg>" />
+    <title>Planner</title>
+    <script>
+      // Apply the saved/system theme before first paint to avoid a flash.
+      try {
+        var t = (JSON.parse(localStorage.getItem('calendar.settings') || '{}').theme) || localStorage.getItem('calendar.theme') || 'system';
+        if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
